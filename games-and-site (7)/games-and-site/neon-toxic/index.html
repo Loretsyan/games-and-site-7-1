@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Toxic Neon Breaker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div class="hud">
+    <div class="hud-title">TOXIC BREAKER</div>
+    <div class="stats">
+      <div class="stat">Score <span id="score">0</span></div>
+      <div class="stat">♥ <span id="lives">5</span></div>
+      <div class="stat">Lv <span id="level">1</span>/100</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="startOverlay">
+    <h2>TOXIC BREAKER</h2>
+    <p>Մատով կամ մկնիկով շարժիր պադլը։ Կոտրիր բոլոր աղյուսները և անցիր պատերի միայն բացվածքներով։</p>
+    <p class="controls-hint">
+      📱 Մատ / մկնիկ — պադլի շարժում<br>
+      🔫 ԿՐԱԿ կոճակ կամ Space — կրակել<br>
+      🎁 Բոնուս՝ վերցրու միայն եթե ուզեսները վերցրու միայն պադլը հասցնելով դրանց տակ
+    </p>
+    <button class="btn" id="startBtn">ՍԿՍԵԼ</button>
+  </div>
+
+  <div class="overlay hidden" id="endOverlay">
+    <h2 id="endTitle">Game Over</h2>
+    <p id="endMsg">Քո հաշիվը՝ 0</p>
+    <button class="btn" id="restartBtn">ՆՈՐԻՑ</button>
+  </div>
+
+  <!-- Հարմար կրակի կոճակ (մոբայլ + դեսկտոպ) -->
+  <button class="shoot-btn hidden" id="shootBtn" type="button" aria-label="Կրակել">
+    <span class="shoot-icon">🔫</span>
+    <span class="shoot-label">ԿՐԱԿ</span>
+  </button>
+
+  <div class="hint" id="hint">Մատ/մկնիկ — շարժում • 🔫 Կրակ (կոճակ կամ Space) • 🎁 Բոնուս՝ վերցրու միայն եթե ուզես • 🔥 FIRE • 🧱 Միայն GAP-երով • 100 LEVEL</div>
+
+  <script src="game.js"></script>
+</body>
+</html>

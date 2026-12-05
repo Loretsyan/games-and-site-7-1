@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="bodyRed" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ff4d6d"/>
+      <stop offset="55%" stop-color="#e63946"/>
+      <stop offset="100%" stop-color="#c1121f"/>
+    </radialGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#9b2226" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Antennae -->
+  <g stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round" fill="none">
+    <path d="M48 34 Q36 14 26 10"/>
+    <path d="M72 34 Q84 14 94 10"/>
+  </g>
+  <!-- Antenna tips -->
+  <circle cx="26" cy="10" r="4.5" fill="#1a1a1a"/>
+  <circle cx="94" cy="10" r="4.5" fill="#1a1a1a"/>
+
+  <!-- Main body (red) -->
+  <ellipse cx="60" cy="70" rx="40" ry="36" fill="url(#bodyRed)" filter="url(#softShadow)"/>
+
+  <!-- Head (black) -->
+  <ellipse cx="60" cy="42" rx="26" ry="20" fill="#1a1a1a"/>
+
+  <!-- Big cute eyes -->
+  <ellipse cx="48" cy="40" rx="10" ry="12" fill="#fff"/>
+  <ellipse cx="72" cy="40" rx="10" ry="12" fill="#fff"/>
+  <circle cx="50" cy="42" r="5.5" fill="#1a1a1a"/>
+  <circle cx="74" cy="42" r="5.5" fill="#1a1a1a"/>
+  <!-- Eye shine -->
+  <circle cx="47" cy="37" r="2.5" fill="#fff"/>
+  <circle cx="71" cy="37" r="2.5" fill="#fff"/>
+
+  <!-- Smile -->
+  <path d="M52 50 Q60 56 68 50" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Black spots (classic ladybug) -->
+  <circle cx="42" cy="68" r="8" fill="#1a1a1a"/>
+  <circle cx="78" cy="68" r="8" fill="#1a1a1a"/>
+  <circle cx="50" cy="88" r="6.5" fill="#1a1a1a"/>
+  <circle cx="70" cy="88" r="6.5" fill="#1a1a1a"/>
+  <circle cx="60" cy="74" r="5.5" fill="#1a1a1a"/>
+
+  <!-- Center line -->
+  <line x1="60" y1="52" x2="60" y2="105" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Soft wing highlight -->
+  <ellipse cx="40" cy="62" rx="12" ry="16" fill="#ff8fa3" opacity="0.25"/>
+  <ellipse cx="80" cy="62" rx="12" ry="16" fill="#ff8fa3" opacity="0.25"/>
+</svg>

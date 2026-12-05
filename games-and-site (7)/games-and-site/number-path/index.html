@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>Թվերի ուղի – Լրացրու բոլոր վանդակները</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            background:
+                radial-gradient(ellipse 100% 70% at 50% -10%, rgba(255, 245, 230, 0.7) 0%, transparent 50%),
+                radial-gradient(ellipse 70% 40% at 95% 95%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
+                radial-gradient(ellipse 60% 35% at 5% 80%, rgba(244, 114, 182, 0.08) 0%, transparent 40%),
+                linear-gradient(165deg, #fef7ef 0%, #f5e9d8 40%, #ebe0d0 100%);
+            font-family: 'Nunito', system-ui, sans-serif;
+            padding: 6px 8px 10px;
+            overflow-x: hidden;
+            overscroll-behavior: none;
+            -webkit-tap-highlight-color: transparent;
+            color: #1e293b;
+        }
+        h1 {
+            color: #1e1b4b;
+            font-family: 'Caveat', cursive;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0 0 1px;
+            text-align: center;
+            letter-spacing: 0.4px;
+            text-shadow:
+                0 1px 0 rgba(255,255,255,0.8),
+                0 2px 6px rgba(79, 70, 229, 0.1);
+            line-height: 1.05;
+        }
+        .subtitle {
+            color: #475569;
+            font-size: 0.72rem;
+            text-align: center;
+            max-width: 380px;
+            margin-bottom: 4px;
+            line-height: 1.35;
+            opacity: 0.9;
+        }
+        .subtitle strong {
+            color: #4f46e5;
+            font-weight: 700;
+        }
+
+        /* —— Level nav —— */
+        .level-nav {
+            width: 100%;
+            max-width: 380px;
+            margin-bottom: 3px;
+        }
+        .range-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 4px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 1px 0 2px;
+            scrollbar-width: none;
+        }
+        .range-tabs::-webkit-scrollbar { display: none; }
+        .range-tab {
+            flex: 0 0 auto;
+            padding: 5px 11px;
+            font-size: 0.72rem;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #334155;
+            border: 1.5px solid rgba(255,255,255,0.7);
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .range-tab:active { transform: scale(0.96); }
+        .range-tab.active {
+            border-color: transparent;
+            background: linear-gradient(145deg, #6366f1, #4f46e5);
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.4);
+        }
+        .level-select {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-height: 68px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 5px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.5);
+        }
+        .level-btn {
+            padding: 5px 7px;
+            min-width: 34px;
+            min-height: 30px;
+            font-size: 0.72rem;
+            border-radius: 9px;
+            background: rgba(255,255,255,0.85);
+            color: #1e293b;
+            border: 1.5px solid rgba(255,255,255,0.7);
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            transition: all 0.18s ease;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .level-btn:active { transform: scale(0.94); }
+        .level-btn.active {
+            border-color: transparent;
+            background: linear-gradient(145deg, #6366f1, #4f46e5);
+            color: white;
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+        }
+        .level-btn.done {
+            background: linear-gradient(145deg, rgba(52, 211, 153, 0.35), rgba(16, 185, 129, 0.25));
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+        .level-btn.done.active {
+            background: linear-gradient(145deg, #6366f1, #4f46e5);
+            border-color: transparent;
+            color: white;
+        }
+        .level-btn .star-mark {
+            position: absolute;
+            top: -4px;
+            right: -3px;
+            font-size: 0.5rem;
+            line-height: 1;
+            filter: drop-shadow(0 1px 1px rgba(0,0,0,0.2));
+        }
+
+        /* —— HUD —— */
+        .hud {
+            display: flex;
+            gap: 4px;
+            margin: 3px 0 2px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 380px;
+        }
+        .hud-item {
+            background: rgba(255,255,255,0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 4px 7px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            color: #1e293b;
+            box-shadow:
+                0 1px 5px rgba(0,0,0,0.05),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            border: 1px solid rgba(255,255,255,0.6);
+            min-width: 58px;
+            text-align: center;
+            flex: 1 1 auto;
+            max-width: 78px;
+        }
+        .hud-item strong {
+            display: block;
+            font-size: 0.55rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 1px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+        .hud-item span {
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .timer.warning {
+            color: #e11d48;
+            font-weight: 800;
+            animation: pulse 0.9s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* —— Progress —— */
+        .progress-wrap {
+            width: 100%;
+            max-width: 280px;
+            height: 5px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 3px 0 2px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6366f1, #34d399);
+            border-radius: 6px;
+            transition: width 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+            box-shadow: 0 0 6px rgba(52, 211, 153, 0.4);
+        }
+        .stars {
+            display: flex;
+            gap: 3px;
+            justify-content: center;
+            margin: 0;
+            font-size: 1.15rem;
+            min-height: 1.2em;
+        }
+        .stars span {
+            opacity: 0.18;
+            transition: opacity 0.35s, transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+            filter: grayscale(0.3);
+        }
+        .stars span.on {
+            opacity: 1;
+            transform: scale(1.15);
+            filter: none;
+        }
+        .best-info {
+            font-size: 0.68rem;
+            color: #64748b;
+            text-align: center;
+            margin: 0 0 2px;
+            min-height: 0.95em;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        /* —— Scene / paper —— */
+        .scene {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .pen {
+            display: none; /* hidden to save space for one-page fit */
+        }
+        .paper {
+            background:
+                linear-gradient(180deg, #fffefb 0%, #faf8f4 100%);
+            border: 1px solid #e7e0d5;
+            border-radius: 6px;
+            box-shadow:
+                0 1px 2px rgba(0,0,0,0.03),
+                0 6px 18px rgba(0,0,0,0.1),
+                0 12px 28px rgba(79, 70, 229, 0.06),
+                inset 0 0 0 1px rgba(255,255,255,0.7);
+            padding: 10px 9px 11px;
+            width: 100%;
+            max-width: 300px;
+            position: relative;
+            transform: rotate(0.3deg);
+        }
+        .paper::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1px dashed rgba(148, 163, 184, 0.25);
+            border-radius: 3px;
+            pointer-events: none;
+        }
+        .grid-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .grid-container {
+            display: grid;
+            gap: 0;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #4f46e5;
+            background: #fffefb;
+            position: relative;
+            z-index: 1;
+            border-radius: 3px;
+            box-shadow: inset 0 0 16px rgba(79, 70, 229, 0.04);
+        }
+        .path-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .cell {
+            border: 1px solid #818cf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.05rem, 4.2vw, 1.55rem);
+            font-weight: 700;
+            color: #3730a3;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 0;
+            background: #fffefb;
+            touch-action: manipulation;
+        }
+        .cell:active:not(.fixed):not(.filled):not(.blocked) {
+            background: rgba(99, 102, 241, 0.18);
+            transform: scale(0.94);
+        }
+        .cell.fixed {
+            background: linear-gradient(145deg, rgba(99, 102, 241, 0.14), rgba(79, 70, 229, 0.08));
+            cursor: default;
+            color: #312e81;
+        }
+        .cell.filled {
+            background: linear-gradient(145deg, rgba(52, 211, 153, 0.25), rgba(16, 185, 129, 0.15));
+            color: #065f46;
+            animation: popIn 0.28s cubic-bezier(0.34, 1.45, 0.64, 1);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.55); opacity: 0.4; }
+            70% { transform: scale(1.08); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .cell.current-end {
+            box-shadow: inset 0 0 0 2.5px #f59e0b;
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.3), rgba(245, 158, 11, 0.18)) !important;
+            color: #92400e;
+        }
+        .cell.next-possible {
+            background: linear-gradient(145deg, rgba(250, 204, 21, 0.35), rgba(234, 179, 8, 0.22));
+            box-shadow: inset 0 0 0 2px rgba(202, 138, 4, 0.45);
+            animation: softPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes softPulse {
+            0%, 100% { box-shadow: inset 0 0 0 2px rgba(202, 138, 4, 0.4); }
+            50% { box-shadow: inset 0 0 0 2.5px rgba(202, 138, 4, 0.7); }
+        }
+        .cell.blocked {
+            background: repeating-linear-gradient(
+                45deg,
+                #475569,
+                #475569 4px,
+                #334155 4px,
+                #334155 8px
+            );
+            cursor: not-allowed;
+            border-color: #64748b;
+        }
+        .cell.blocked::after {
+            content: '✕';
+            color: #cbd5e1;
+            font-size: 0.75rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            opacity: 0.75;
+        }
+        .cell.wrong {
+            animation: shake 0.4s ease;
+            background: linear-gradient(145deg, rgba(244, 63, 94, 0.3), rgba(225, 29, 72, 0.2)) !important;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-6px); }
+            30% { transform: translateX(6px); }
+            45% { transform: translateX(-4px); }
+            60% { transform: translateX(4px); }
+            75% { transform: translateX(-2px); }
+        }
+        .cell.hint-flash {
+            animation: hintPulse 0.7s ease 2;
+        }
+        @keyframes hintPulse {
+            0%, 100% { background: rgba(250, 204, 21, 0.3); }
+            50% {
+                background: rgba(99, 102, 241, 0.45) !important;
+                box-shadow: inset 0 0 0 3px #6366f1;
+            }
+        }
+        .cell.win-glow {
+            background: linear-gradient(145deg, rgba(52, 211, 153, 0.5), rgba(16, 185, 129, 0.35)) !important;
+            transition: background 0.35s;
+        }
+
+        .path-preview {
+            font-family: 'Caveat', cursive;
+            font-size: 0.95rem;
+            color: #4f46e5;
+            margin-top: 4px;
+            letter-spacing: 0.2px;
+            text-align: center;
+            max-width: 300px;
+            word-break: break-all;
+            min-height: 1.2em;
+            line-height: 1.25;
+            padding: 0 4px;
+            font-weight: 600;
+        }
+
+        /* —— Controls —— */
+        .controls {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 6px 0 3px;
+            width: 100%;
+            max-width: 380px;
+        }
+        button {
+            background: linear-gradient(165deg, #818cf8 0%, #6366f1 50%, #4f46e5 100%);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            min-height: 40px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow:
+                0 2px 0 #3730a3,
+                0 3px 10px rgba(79, 70, 229, 0.3);
+            transition: transform 0.12s, box-shadow 0.12s, filter 0.15s;
+            font-family: 'Nunito', sans-serif;
+            touch-action: manipulation;
+            flex: 1 1 auto;
+            max-width: 140px;
+            letter-spacing: 0.01em;
+        }
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 #3730a3, 0 2px 6px rgba(79, 70, 229, 0.25);
+        }
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        button.secondary {
+            background: linear-gradient(165deg, #94a3b8 0%, #64748b 50%, #475569 100%);
+            box-shadow:
+                0 2px 0 #334155,
+                0 3px 8px rgba(71, 85, 105, 0.25);
+        }
+        button.secondary:active {
+            box-shadow: 0 0 0 #334155, 0 2px 5px rgba(71, 85, 105, 0.2);
+        }
+        button.mode-active {
+            background: linear-gradient(165deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%) !important;
+            color: #422006;
+            box-shadow:
+                0 2px 0 #b45309,
+                0 0 0 2.5px rgba(251, 191, 36, 0.35),
+                0 3px 10px rgba(245, 158, 11, 0.35) !important;
+        }
+        button.next-level-btn {
+            background: linear-gradient(165deg, #34d399 0%, #10b981 50%, #059669 100%);
+            max-width: 200px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            box-shadow:
+                0 2px 0 #047857,
+                0 3px 12px rgba(16, 185, 129, 0.35);
+        }
+        button.next-level-btn:active {
+            box-shadow: 0 0 0 #047857, 0 2px 6px rgba(16, 185, 129, 0.25);
+        }
+
+        .find-row {
+            display: flex;
+            gap: 5px;
+            margin: 3px 0 2px;
+            justify-content: center;
+            width: 100%;
+            max-width: 320px;
+        }
+        .find-row input {
+            flex: 1;
+            max-width: 130px;
+            padding: 8px 10px;
+            min-height: 40px;
+            border-radius: 10px;
+            border: 2px solid rgba(165, 180, 252, 0.6);
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+            color: #3730a3;
+            -webkit-appearance: none;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .find-row input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        .find-row input::placeholder {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        .find-row button {
+            padding: 8px 11px;
+            white-space: nowrap;
+            max-width: none;
+            flex: 0 0 auto;
+        }
+
+        .status {
+            margin: 5px 0 3px;
+            padding: 8px 12px;
+            border-radius: 11px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #1e293b;
+            max-width: 380px;
+            width: 100%;
+            box-shadow:
+                0 1px 6px rgba(0,0,0,0.05),
+                inset 0 1px 0 rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.55);
+            line-height: 1.3;
+            transition: background 0.25s, color 0.25s, border-color 0.25s;
+        }
+        .status.win {
+            background: linear-gradient(145deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+            border-color: rgba(16, 185, 129, 0.3);
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+        .status.error {
+            background: linear-gradient(145deg, #ffe4e6, #fecdd3);
+            color: #9f1239;
+            border-color: rgba(244, 63, 94, 0.25);
+        }
+        .status.info {
+            background: linear-gradient(145deg, #e0e7ff, #c7d2fe);
+            color: #3730a3;
+            border-color: rgba(99, 102, 241, 0.25);
+        }
+
+        .instructions {
+            margin-top: 4px;
+            font-size: 0.75rem;
+            color: #475569;
+            text-align: left;
+            max-width: 380px;
+            width: 100%;
+            line-height: 1.45;
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 8px 12px;
+            border-radius: 11px;
+            border: 1px solid rgba(255,255,255,0.45);
+            box-shadow: 0 1px 5px rgba(0,0,0,0.03);
+        }
+        .instructions strong { color: #4f46e5; font-weight: 700; }
+        .instructions summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: #4f46e5;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            user-select: none;
+        }
+        .instructions summary::-webkit-details-marker { display: none; }
+        .instructions summary::before {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 5px solid #4f46e5;
+            border-top: 3.5px solid transparent;
+            border-bottom: 3.5px solid transparent;
+            transition: transform 0.2s ease;
+        }
+        .instructions[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .instructions .body {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            animation: confettiFall 2.2s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Landscape & short screens — prioritize one-page fit */
+        @media (orientation: landscape) and (max-height: 600px),
+               (max-height: 720px) {
+            body { padding: 3px 6px 6px; }
+            h1 { font-size: 1.35rem; margin: 0; }
+            .subtitle { display: none; }
+            .pen { display: none; }
+            .level-nav { max-width: 95vw; }
+            .level-select { max-height: 42px; padding: 3px; }
+            .paper { max-width: min(48vh, 280px); padding: 6px; }
+            .hud-item { padding: 3px 5px; font-size: 0.7rem; min-width: 50px; }
+            .controls { margin: 3px 0 2px; }
+            button { padding: 6px 9px; min-height: 36px; font-size: 0.75rem; }
+            .status { padding: 5px 8px; min-height: 32px; font-size: 0.72rem; margin: 3px 0; }
+            .instructions { display: none; }
+            .path-preview { font-size: 0.85rem; margin-top: 2px; }
+            .find-row { margin: 2px 0; }
+            .find-row input, .find-row button { min-height: 36px; padding: 6px 8px; }
+        }
+        @media (max-width: 360px) {
+            .hud-item { min-width: 50px; font-size: 0.7rem; padding: 3px 4px; }
+            button { padding: 7px 9px; font-size: 0.75rem; min-height: 38px; }
+            h1 { font-size: 1.55rem; }
+            .paper { max-width: 270px; }
+        }
+        @media (max-height: 640px) {
+            .instructions { display: none; }
+            .subtitle { display: none; }
+            .level-select { max-height: 52px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Թվերի ուղի</h1>
+    <p class="subtitle">Լրացրու <strong>բոլոր վանդակները</strong> հերթական թվերով։ Սկսիր 1-ից և ավարտիր նպատակային թվով։</p>
+    
+    <div class="level-nav">
+        <div class="range-tabs" id="rangeTabs"></div>
+        <div class="level-select" id="levelSelect"></div>
+    </div>
+    
+    <div class="hud">
+        <div class="hud-item">
+            <strong>Մակարդակ</strong>
+            <span id="levelDisplay">1</span>
+        </div>
+        <div class="hud-item">
+            <strong>Հաջորդ թիվ</strong>
+            <span id="nextNumDisplay">1</span>
+        </div>
+        <div class="hud-item">
+            <strong>Լրացված</strong>
+            <span id="filledDisplay">0 / 9</span>
+        </div>
+        <div class="hud-item">
+            <strong>Ժամանակ</strong>
+            <span id="timerDisplay" class="timer">00:00</span>
+        </div>
+        <div class="hud-item">
+            <strong>Քայլեր</strong>
+            <span id="movesDisplay">0</span>
+        </div>
+    </div>
+
+    <div class="progress-wrap" title="Լրացված վանդակներ">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="stars" id="starsEl"></div>
+    <div class="best-info" id="bestInfo"></div>
+    
+    <div class="scene">
+        <div class="pen"><div class="pen-clip"></div></div>
+        <div class="paper">
+            <div class="grid-wrap">
+                <div class="grid-container" id="grid"></div>
+                <svg class="path-svg" id="pathSvg"></svg>
+            </div>
+        </div>
+    </div>
+    
+    <div class="path-preview" id="pathPreview">Ուղի՝ —</div>
+    
+    <div class="controls" id="controlsRow">
+        <button id="resetBtn">🔄 Վերակայել</button>
+        <button id="undoBtn" class="secondary">↩ Հետ</button>
+        <button id="hintBtn" class="secondary">💡 Հուշում</button>
+        <button id="freePlaceBtn" class="secondary">🎯 Ազատ</button>
+    </div>
+    
+    <div class="controls" id="nextLevelRow" style="display:none;">
+        <button id="nextLevelBtn" class="next-level-btn">▶ Հաջորդ մակարդակ</button>
+    </div>
+    
+    <div class="find-row">
+        <input type="number" id="findInput" placeholder="Փնտրիր թիվ..." min="1" inputmode="numeric">
+        <button id="findBtn" class="secondary">🔍 Գտնել</button>
+    </div>
+
+    <div class="status" id="status">Սեղմիր ցանկացած վանդակի վրա՝ 1-ը այնտեղ սկսելու համար</div>
+    
+    <details class="instructions">
+        <summary>Ինչպես խաղալ</summary>
+        <div class="body">
+            • Ցանցում կան <strong>վերջին թիվը</strong> և երբեմն միջանկյալ ֆիքսված թվեր, բայց <strong>1-ը դու ես ընտրում</strong>՝ սեղմելով ցանկացած դատարկ վանդակի վրա<br>
+            • Դրանից հետո սեղմիր հարակից <strong>դատարկ</strong> վանդակի վրա → հայտնվում է հաջորդ թիվը<br>
+            • Պետք է <strong>լրացնել բոլոր վանդակները</strong> անընդհատ ուղով (↑↓←→)<br>
+            • Սև ✕ վանդակները խոչընդոտներ են — անցնել չի կարելի<br>
+            • Վերջին թիվը պետք է ընկնի նպատակային վանդակի վրա<br>
+            • Հուշումը ցույց է տալիս մեկ ճիշտ հնարավոր քայլ<br>
+            • Գրիր թիվ «Փնտրիր» դաշտում՝ ցանցում արդեն դրված այդ թիվի վանդակը գտնելու համար<br>
+            • «🎯 Ազատ» կոճակը միացնելիս կարող ես հաջորդ թիվը դնել <strong>ցանկացած</strong> դատարկ վանդակում<br>
+            • Ավարտված մակարդակները կանաչ են նշված, աստղերը պահպանվում են
+        </div>
+    </details>
+
+    <script>
+        // ===== LEVELS — ավելի բարդ պրոգրեսիա =====
+        const LEVELS = {
+            1: {
+                rows: 3, cols: 3,
+                start: [2, 0], end: [0, 2],
+                fixed: [], blocked: [],
+                timeLimit: 90, name: 'Հեշտ'
+            },
+            2: {
+                rows: 4, cols: 4,
+                start: [3, 0], end: [0, 0],
+                fixed: [], blocked: [],
+                timeLimit: 140, name: 'Միջին'
+            },
+            3: {
+                rows: 4, cols: 4,
+                start: [3, 0], end: [0, 2],
+                fixed: [{ r: 1, c: 1, n: 6 }],
+                blocked: [],
+                timeLimit: 180, name: 'Միջին+'
+            },
+            4: {
+                rows: 5, cols: 5,
+                start: [4, 1], end: [0, 3],
+                fixed: [
+                    { r: 1, c: 0, n: 5 },
+                    { r: 1, c: 3, n: 10 }
+                ],
+                blocked: [[1, 1], [3, 3]],
+                timeLimit: 280, name: 'Դժվար'
+            },
+            5: {
+                rows: 5, cols: 5,
+                start: [4, 1], end: [0, 3],
+                fixed: [
+                    { r: 0, c: 0, n: 6 },
+                    { r: 2, c: 2, n: 12 },
+                    { r: 4, c: 4, n: 18 }
+                ],
+                blocked: [[1, 1], [3, 3]],
+                timeLimit: 360, name: 'Շատ դժվար'
+            }
+        };
+        
+        const RANGES = [
+            { id: 1, label: '1–20', from: 1, to: 20 },
+            { id: 2, label: '21–40', from: 21, to: 40 },
+            { id: 3, label: '41–60', from: 41, to: 60 },
+            { id: 4, label: '61–80', from: 61, to: 80 },
+            { id: 5, label: '81–100', from: 81, to: 100 }
+        ];
+        let currentRange = 1;
+        
+        function shuffleArr(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = tmp;
+            }
+            return arr;
+        }
+        
+        function cellKey(r, c) {
+            return r + ',' + c;
+        }
+        
+        function findHamiltonianPath(rows, cols, blockedSet, startCell, stepBudget) {
+            const openCount = rows * cols - blockedSet.size;
+            const visited = new Set();
+            const path = [];
+            const counter = { n: 0 };
+            
+            function neighborsOf(r, c) {
+                const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+                const result = [];
+                for (let i = 0; i < dirs.length; i++) {
+                    const nr = r + dirs[i][0];
+                    const nc = c + dirs[i][1];
+                    if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue;
+                    const key = cellKey(nr, nc);
+                    if (blockedSet.has(key) || visited.has(key)) continue;
+                    result.push([nr, nc]);
+                }
+                return result;
+            }
+            
+            function dfs(r, c) {
+                counter.n++;
+                if (counter.n > stepBudget) return false;
+                
+                visited.add(cellKey(r, c));
+                path.push([r, c]);
+                
+                if (path.length === openCount) return true;
+                
+                let nbrs = shuffleArr(neighborsOf(r, c));
+                nbrs.sort(function(a, b) {
+                    return neighborsOf(a[0], a[1]).length - neighborsOf(b[0], b[1]).length;
+                });
+                
+                for (let i = 0; i < nbrs.length; i++) {
+                    if (dfs(nbrs[i][0], nbrs[i][1])) return true;
+                }
+                
+                visited.delete(cellKey(r, c));
+                path.pop();
+                return false;
+            }
+            
+            return dfs(startCell[0], startCell[1]) ? path : null;
+        }
+        
+        function generateLevel(n) {
+            const step = n - 5;
+            let size;
+            if (n <= 15) size = 5;
+            else if (n <= 30) size = 6;
+            else if (n <= 45) size = 7;
+            else if (n <= 60) size = 8;
+            else if (n <= 72) size = 9;
+            else if (n <= 84) size = 10;
+            else if (n <= 92) size = 11;
+            else size = 12;
+
+            const rows = size, cols = size;
+            const totalGridCells = rows * cols;
+            let solved = null;
+
+            if (size >= 9) {
+                const snake = [];
+                const reverseRows = Math.random() < 0.5;
+                for (let rr = 0; rr < rows; rr++) {
+                    const r = reverseRows ? rows - 1 - rr : rr;
+                    if (rr % 2 === 0) {
+                        for (let c = 0; c < cols; c++) snake.push([r, c]);
+                    } else {
+                        for (let c = cols - 1; c >= 0; c--) snake.push([r, c]);
+                    }
+                }
+                if (Math.random() < 0.5) snake.reverse();
+                solved = { path: snake, blocked: [] };
+            } else {
+                const maxBlocked = Math.min(Math.floor(step / 4), Math.floor(totalGridCells * 0.18));
+                const attempts = size <= 6 ? 12 : 6;
+                for (let attempt = 0; attempt < attempts && !solved; attempt++) {
+                    const blockedCells = [];
+                    const blockedSet = new Set();
+                    const allCells = [];
+                    for (let r = 0; r < rows; r++) {
+                        for (let c = 0; c < cols; c++) allCells.push([r, c]);
+                    }
+                    shuffleArr(allCells);
+                    for (let i = 0; i < maxBlocked; i++) {
+                        const p = allCells[i];
+                        blockedCells.push(p);
+                        blockedSet.add(cellKey(p[0], p[1]));
+                    }
+                    const openCells = allCells.filter(function(p) { return !blockedSet.has(cellKey(p[0], p[1])); });
+                    shuffleArr(openCells);
+                    for (let s = 0; s < Math.min(4, openCells.length); s++) {
+                        const foundPath = findHamiltonianPath(rows, cols, blockedSet, openCells[s], size <= 6 ? 80000 : 25000);
+                        if (foundPath) {
+                            solved = { path: foundPath, blocked: blockedCells };
+                            break;
+                        }
+                    }
+                }
+                if (!solved) {
+                    const snake = [];
+                    for (let rr = 0; rr < rows; rr++) {
+                        if (rr % 2 === 0) {
+                            for (let c = 0; c < cols; c++) snake.push([rr, c]);
+                        } else {
+                            for (let c = cols - 1; c >= 0; c--) snake.push([rr, c]);
+                        }
+                    }
+                    solved = { path: snake, blocked: [] };
+                }
+            }
+
+            const path = solved.path;
+            const totalCells = path.length;
+            const blocked = solved.blocked || [];
+
+            let fixedCount = 0;
+            if (n <= 10) fixedCount = 0;
+            else if (n <= 20) fixedCount = 1;
+            else if (n <= 35) fixedCount = 2;
+            else if (n <= 50) fixedCount = 3;
+            else if (n <= 70) fixedCount = 4;
+            else fixedCount = Math.min(6, Math.floor(totalCells / 12));
+
+            const chosenIdx = [];
+            if (fixedCount > 0 && totalCells > 6) {
+                const candidates = [];
+                for (let i = 2; i < totalCells - 2; i++) candidates.push(i);
+                shuffleArr(candidates);
+                for (let i = 0; i < fixedCount && i < candidates.length; i++) {
+                    chosenIdx.push(candidates[i]);
+                }
+                chosenIdx.sort(function(a, b) { return a - b; });
+            }
+
+            const fixed = chosenIdx.map(function(idx) {
+                return { r: path[idx][0], c: path[idx][1], n: idx + 1 };
+            });
+
+            let timeLimit = 90 + Math.floor(totalCells * 4.5) + Math.floor(fixedCount * 25);
+            if (size >= 9) timeLimit = Math.floor(timeLimit * 1.35);
+            if (size >= 11) timeLimit = Math.floor(timeLimit * 1.2);
+
+            return {
+                rows: rows, cols: cols,
+                start: path[0], end: path[totalCells - 1],
+                fixed: fixed, blocked: blocked,
+                timeLimit: timeLimit,
+                name: size + '×' + size
+            };
+        }
+        
+        const generatedCache = {};
+        function getLevel(n) {
+            if (LEVELS[n]) return LEVELS[n];
+            if (!generatedCache[n]) generatedCache[n] = generateLevel(n);
+            return generatedCache[n];
+        }
+        
+        const STORAGE_KEY = 'numberPathProgress_v1';
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return { completed: {}, lastLevel: 1 };
+        }
+        function saveProgress(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {}
+        }
+        let progress = loadProgress();
+        
+        function markCompleted(levelId, stars, seconds) {
+            const prev = progress.completed[levelId];
+            const bestStars = prev ? Math.max(prev.stars || 0, stars) : stars;
+            const bestTime = prev && prev.time != null ? Math.min(prev.time, seconds) : seconds;
+            progress.completed[levelId] = { stars: bestStars, time: bestTime };
+            progress.lastLevel = levelId;
+            saveProgress(progress);
+            updateLevelButtons();
+        }
+        
+        let currentLevel = 1;
+        let path = [];
+        let nextNumber = 1;
+        let totalCells = 9;
+        let gameWon = false;
+        let gameOver = false;
+        let seconds = 0;
+        let moves = 0;
+        let hintCount = 0;
+        let freePlaceMode = false;
+        let timerInterval = null;
+        
+        const gridEl = document.getElementById('grid');
+        const pathSvg = document.getElementById('pathSvg');
+        const pathPreviewEl = document.getElementById('pathPreview');
+        const statusEl = document.getElementById('status');
+        const levelDisplay = document.getElementById('levelDisplay');
+        const nextNumDisplay = document.getElementById('nextNumDisplay');
+        const filledDisplay = document.getElementById('filledDisplay');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const movesDisplay = document.getElementById('movesDisplay');
+        const starsEl = document.getElementById('starsEl');
+        const progressBar = document.getElementById('progressBar');
+        const bestInfo = document.getElementById('bestInfo');
+        const findInputEl = document.getElementById('findInput');
+        const nextLevelRow = document.getElementById('nextLevelRow');
+        const controlsRow = document.getElementById('controlsRow');
+        
+        function vibrate(pattern) {
+            try {
+                if (navigator.vibrate) navigator.vibrate(pattern);
+            } catch (e) {}
+        }
+        
+        function getCell(r, c) {
+            return gridEl.querySelector('[data-r="' + r + '"][data-c="' + c + '"]');
+        }
+        
+        function isAdjacent(r1, c1, r2, c2) {
+            return Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1;
+        }
+        
+        function formatTime(s) {
+            const m = Math.floor(s / 60);
+            const sec = s % 60;
+            return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+        }
+        
+        function setStatus(msg, type) {
+            statusEl.textContent = msg;
+            statusEl.className = 'status' + (type ? ' ' + type : '');
+        }
+        
+        function getTarget() {
+            const L = getLevel(currentLevel);
+            return L.rows * L.cols - L.blocked.length;
+        }
+        
+        function isBlocked(r, c) {
+            const L = getLevel(currentLevel);
+            return L.blocked.some(function(b) { return b[0] === r && b[1] === c; });
+        }
+        
+        function getFixedAt(r, c) {
+            const L = getLevel(currentLevel);
+            for (let i = 0; i < L.fixed.length; i++) {
+                if (L.fixed[i].r === r && L.fixed[i].c === c) return L.fixed[i].n;
+            }
+            return null;
+        }
+        
+        function buildGrid() {
+            const L = getLevel(currentLevel);
+            gridEl.innerHTML = '';
+            gridEl.style.gridTemplateColumns = 'repeat(' + L.cols + ', 1fr)';
+            gridEl.style.gridTemplateRows = 'repeat(' + L.rows + ', 1fr)';
+            
+            for (let r = 0; r < L.rows; r++) {
+                for (let c = 0; c < L.cols; c++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.r = String(r);
+                    cell.dataset.c = String(c);
+                    
+                    if (isBlocked(r, c)) {
+                        cell.classList.add('blocked');
+                    } else {
+                        const fixedVal = getFixedAt(r, c);
+                        if (fixedVal !== null) {
+                            cell.classList.add('fixed');
+                            cell.textContent = fixedVal;
+                            cell.dataset.num = String(fixedVal);
+                        }
+                        const targetNum = L.rows * L.cols - L.blocked.length;
+                        if (L.end[0] === r && L.end[1] === c) {
+                            if (fixedVal === null) {
+                                cell.textContent = targetNum;
+                                cell.dataset.num = String(targetNum);
+                                cell.classList.add('fixed');
+                            }
+                        }
+                    }
+                    
+                    cell.addEventListener('click', function() {
+                        onCellClick(r, c);
+                    });
+                    gridEl.appendChild(cell);
+                }
+            }
+            drawPathLines();
+        }
+        
+        function drawPathLines() {
+            pathSvg.innerHTML = '';
+            if (path.length < 2) return;
+            
+            const rect = gridEl.getBoundingClientRect();
+            if (rect.width < 10) return;
+            
+            const L = getLevel(currentLevel);
+            const cellW = rect.width / L.cols;
+            const cellH = rect.height / L.rows;
+            
+            let d = '';
+            for (let i = 0; i < path.length; i++) {
+                const x = (path[i][1] + 0.5) * cellW;
+                const y = (path[i][0] + 0.5) * cellH;
+                d += (i === 0 ? 'M' : 'L') + x + ' ' + y;
+            }
+            
+            const glow = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            glow.setAttribute('d', d);
+            glow.setAttribute('fill', 'none');
+            glow.setAttribute('stroke', 'rgba(99, 102, 241, 0.3)');
+            glow.setAttribute('stroke-width', '9');
+            glow.setAttribute('stroke-linecap', 'round');
+            glow.setAttribute('stroke-linejoin', 'round');
+            pathSvg.appendChild(glow);
+            
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            line.setAttribute('d', d);
+            line.setAttribute('fill', 'none');
+            line.setAttribute('stroke', '#4f46e5');
+            line.setAttribute('stroke-width', '3.2');
+            line.setAttribute('stroke-linecap', 'round');
+            line.setAttribute('stroke-linejoin', 'round');
+            pathSvg.appendChild(line);
+        }
+        
+        function highlight() {
+            const L = getLevel(currentLevel);
+            document.querySelectorAll('.cell').forEach(function(c) {
+                c.classList.remove('current-end', 'next-possible');
+            });
+            
+            if (gameWon || gameOver) return;
+            
+            if (path.length === 0) {
+                document.querySelectorAll('.cell:not(.blocked):not(.fixed)').forEach(function(c) {
+                    c.classList.add('next-possible');
+                });
+                document.querySelectorAll('.cell.fixed').forEach(function(c) {
+                    if (c.dataset.num === '1') c.classList.add('next-possible');
+                });
+                return;
+            }
+            
+            const last = path[path.length - 1];
+            const lastCell = getCell(last[0], last[1]);
+            if (lastCell) lastCell.classList.add('current-end');
+            
+            if (freePlaceMode) {
+                document.querySelectorAll('.cell').forEach(function(c) {
+                    if (c.classList.contains('blocked') || c.classList.contains('filled')) return;
+                    const fr = parseInt(c.dataset.r, 10);
+                    const fc = parseInt(c.dataset.c, 10);
+                    const fixedVal = getFixedAt(fr, fc);
+                    const isEmpty = !c.classList.contains('filled') && !c.dataset.num;
+                    const isTarget = (fr === L.end[0] && fc === L.end[1]);
+                    if (fixedVal !== null) {
+                        if (nextNumber === fixedVal) c.classList.add('next-possible');
+                    } else if (isEmpty || (isTarget && nextNumber === getTarget())) {
+                        c.classList.add('next-possible');
+                    }
+                });
+                return;
+            }
+            
+            const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
+            for (let i = 0; i < dirs.length; i++) {
+                const nr = last[0] + dirs[i][0];
+                const nc = last[1] + dirs[i][1];
+                if (nr < 0 || nr >= L.rows || nc < 0 || nc >= L.cols) continue;
+                if (isBlocked(nr, nc)) continue;
+                const ncell = getCell(nr, nc);
+                if (!ncell || ncell.classList.contains('filled')) continue;
+                
+                const fixedVal = getFixedAt(nr, nc);
+                const isTarget = (nr === L.end[0] && nc === L.end[1]);
+                
+                if (fixedVal !== null) {
+                    if (nextNumber === fixedVal) ncell.classList.add('next-possible');
+                } else if (!ncell.dataset.num || (isTarget && nextNumber === getTarget())) {
+                    ncell.classList.add('next-possible');
+                }
+            }
+        }
+        
+        function updatePreview() {
+            const nums = [];
+            for (let i = 0; i < path.length; i++) {
+                const cell = getCell(path[i][0], path[i][1]);
+                nums.push(cell && cell.dataset.num ? cell.dataset.num : (i + 1));
+            }
+            pathPreviewEl.textContent = path.length ? ('Ուղի՝ ' + nums.join(' → ')) : 'Ուղի՝ —';
+            
+            const target = getTarget();
+            nextNumDisplay.textContent = (nextNumber > target) ? '✓' : nextNumber;
+            filledDisplay.textContent = path.length + ' / ' + totalCells;
+            movesDisplay.textContent = String(moves);
+            
+            const pct = totalCells > 0 ? Math.min(100, (path.length / totalCells) * 100) : 0;
+            progressBar.style.width = pct + '%';
+            
+            drawPathLines();
+        }
+        
+        function onCellClick(r, c) {
+            if (gameWon || gameOver) return;
+            if (isBlocked(r, c)) return;
+            
+            const L = getLevel(currentLevel);
+            const cell = getCell(r, c);
+            if (!cell) return;
+            
+            const hasStart = path.length > 0;
+            const last = hasStart ? path[path.length - 1] : null;
+            
+            if (hasStart && last[0] === r && last[1] === c) {
+                doUndo();
+                return;
+            }
+            
+            if (cell.classList.contains('filled')) {
+                cell.classList.add('wrong');
+                vibrate(40);
+                setTimeout(function() { cell.classList.remove('wrong'); }, 350);
+                setStatus('Այս վանդակն արդեն լրացված է։', 'error');
+                return;
+            }
+            
+            const fixedVal = getFixedAt(r, c);
+            const isTargetCell = (r === L.end[0] && c === L.end[1]);
+            const target = getTarget();
+            
+            if (hasStart && !freePlaceMode) {
+                if (!isAdjacent(last[0], last[1], r, c)) {
+                    cell.classList.add('wrong');
+                    vibrate(40);
+                    setTimeout(function() { cell.classList.remove('wrong'); }, 350);
+                    setStatus('Միայն հարակից վանդակ (↑↓←→)։ Կամ միացրու «Ազատ» ռեժիմը։', 'error');
+                    return;
+                }
+            }
+            
+            if (fixedVal !== null) {
+                if (nextNumber !== fixedVal) {
+                    cell.classList.add('wrong');
+                    vibrate(40);
+                    setTimeout(function() { cell.classList.remove('wrong'); }, 350);
+                    setStatus('Այստեղ պետք է լինի ' + fixedVal + '-ը, բայց հիմա հերթը ' + nextNumber + '-ին է։', 'error');
+                    return;
+                }
+            } else if (isTargetCell && nextNumber !== target) {
+                if (cell.dataset.num && parseInt(cell.dataset.num, 10) === target) {
+                    cell.classList.add('wrong');
+                    vibrate(40);
+                    setTimeout(function() { cell.classList.remove('wrong'); }, 350);
+                    setStatus('Վերջին թիվը (' + target + ') պետք է դրվի վերջում։ Հիմա հերթը ' + nextNumber + '-ին է։', 'error');
+                    return;
+                }
+            }
+            
+            if (fixedVal === null && !(isTargetCell && nextNumber === target)) {
+                cell.textContent = nextNumber;
+            }
+            cell.classList.add('filled');
+            cell.dataset.num = String(nextNumber);
+            path.push([r, c]);
+            nextNumber++;
+            moves++;
+            
+            vibrate(12);
+            updatePreview();
+            highlight();
+            
+            if (path.length === totalCells) {
+                if (isTargetCell || (r === L.end[0] && c === L.end[1])) {
+                    finishWin();
+                } else {
+                    const lastPos = path[path.length - 1];
+                    if (lastPos[0] === L.end[0] && lastPos[1] === L.end[1]) {
+                        finishWin();
+                    } else {
+                        setStatus('Վերջին թիվը պետք է լինի նպատակային վանդակում։ Հետ գնա և փոխիր ուղին։', 'error');
+                        vibrate([30, 40, 30]);
+                    }
+                }
+            } else if (nextNumber === target) {
+                setStatus('Վերջին թիվն է։ Սեղմիր ' + target + '-ի վրա (նպատակային վանդակ)։', 'info');
+            } else if (!hasStart) {
+                setStatus('1-ը դրվեց։ Հիմա սեղմիր դեղին վանդակի վրա՝ 2-ը դնելու համար։', '');
+            } else {
+                setStatus('Դրվեց ' + (nextNumber - 1) + '։ Մնաց ' + (totalCells - path.length) + ' վանդակ։', '');
+            }
+        }
+        
+        function doUndo() {
+            if (path.length === 0 || gameWon || gameOver) return;
+            
+            const removed = path.pop();
+            const cell = getCell(removed[0], removed[1]);
+            
+            const fixedVal = getFixedAt(removed[0], removed[1]);
+            const L = getLevel(currentLevel);
+            const isEnd = (removed[0] === L.end[0] && removed[1] === L.end[1]);
+            const target = getTarget();
+            
+            cell.classList.remove('filled', 'win-glow');
+            if (fixedVal !== null) {
+                cell.textContent = fixedVal;
+                cell.dataset.num = String(fixedVal);
+            } else if (isEnd) {
+                cell.textContent = target;
+                cell.dataset.num = String(target);
+                cell.classList.add('fixed');
+            } else {
+                cell.textContent = '';
+                delete cell.dataset.num;
+            }
+            
+            nextNumber = path.length + 1;
+            moves = Math.max(0, moves - 1);
+            
+            vibrate(8);
+            updatePreview();
+            highlight();
+            setStatus(path.length === 0 ? 'Սկիզբը հանվեց։ Սեղմիր մի վանդակի վրա՝ 1-ը դնելու համար։' : 'Հետ եկար մեկ քայլ', '');
+        }
+        
+        function finishWin() {
+            gameWon = true;
+            clearInterval(timerInterval);
+            updatePreview();
+            highlight();
+            
+            const timeStr = formatTime(seconds);
+            const stars = calcStars();
+            const hasNext = currentLevel < 100;
+            
+            markCompleted(currentLevel, stars, seconds);
+            
+            let msg = '🎉 Շնորհավորում ենք! Բոլոր ' + totalCells + ' վանդակները լրացրիր ' + timeStr + '-ում';
+            if (stars === 3) msg += ' · ⭐⭐⭐';
+            else if (stars === 2) msg += ' · ⭐⭐';
+            else msg += ' · ⭐';
+            setStatus(msg, 'win');
+            showStars(stars);
+            launchConfetti();
+            vibrate([20, 30, 20, 30, 40]);
+            
+            for (let i = 0; i < path.length; i++) {
+                (function(idx) {
+                    setTimeout(function() {
+                        const cell = getCell(path[idx][0], path[idx][1]);
+                        if (cell) cell.classList.add('win-glow');
+                    }, idx * 40);
+                })(i);
+            }
+            
+            if (hasNext) {
+                nextLevelRow.style.display = 'flex';
+                controlsRow.style.display = 'none';
+            } else {
+                setStatus(msg + ' Սա վերջին մակարդակն էր!', 'win');
+            }
+        }
+        
+        function calcStars() {
+            const L = getLevel(currentLevel);
+            const limit = L.timeLimit;
+            if (seconds <= limit * 0.4) return 3;
+            if (seconds <= limit * 0.7) return 2;
+            return 1;
+        }
+        
+        function showStars(n) {
+            starsEl.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const s = document.createElement('span');
+                s.textContent = '⭐';
+                if (i < n) {
+                    (function(el, delay) {
+                        setTimeout(function() { el.classList.add('on'); }, delay);
+                    })(s, 280 + i * 180);
+                }
+                starsEl.appendChild(s);
+            }
+        }
+        
+        function launchConfetti() {
+            const colors = ['#f59e0b', '#6366f1', '#22c55e', '#ef4444', '#a855f7', '#eab308', '#ec4899'];
+            for (let i = 0; i < 48; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.style.left = (Math.random() * 100) + 'vw';
+                el.style.top = '-12px';
+                el.style.background = colors[i % colors.length];
+                el.style.width = (6 + Math.random() * 8) + 'px';
+                el.style.height = (6 + Math.random() * 8) + 'px';
+                el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                el.style.animationDelay = (Math.random() * 0.55) + 's';
+                el.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+                document.body.appendChild(el);
+                setTimeout(function() { el.remove(); }, 3200);
+            }
+        }
+        
+        function startTimer() {
+            clearInterval(timerInterval);
+            seconds = 0;
+            timerDisplay.textContent = '00:00';
+            timerDisplay.classList.remove('warning');
+            
+            const limit = getLevel(currentLevel).timeLimit;
+            
+            timerInterval = setInterval(function() {
+                if (gameWon || gameOver) return;
+                seconds++;
+                timerDisplay.textContent = formatTime(seconds);
+                
+                if (limit > 0 && seconds >= limit) {
+                    gameOver = true;
+                    clearInterval(timerInterval);
+                    timerDisplay.classList.add('warning');
+                    setStatus('⏰ Ժամանակը սպառվեց։ Սեղմիր «Վերակայել»։', 'error');
+                    vibrate([50, 40, 50]);
+                } else if (limit > 0 && seconds >= limit - 20) {
+                    timerDisplay.classList.add('warning');
+                }
+            }, 1000);
+        }
+        
+        function giveHint() {
+            if (gameWon || gameOver) return;
+            if (path.length === 0) {
+                setStatus('Նախ սեղմիր որևէ վանդակի վրա՝ 1-ը դնելու համար։', 'info');
+                return;
+            }
+            
+            const L = getLevel(currentLevel);
+            const last = path[path.length - 1];
+            const dirs = [[-1,0], [1,0], [0,-1], [0,1]];
+            const candidates = [];
+            
+            for (let i = 0; i < dirs.length; i++) {
+                const nr = last[0] + dirs[i][0];
+                const nc = last[1] + dirs[i][1];
+                if (nr < 0 || nr >= L.rows || nc < 0 || nc >= L.cols) continue;
+                if (isBlocked(nr, nc)) continue;
+                const ncell = getCell(nr, nc);
+                if (!ncell || ncell.classList.contains('filled')) continue;
+                
+                const fixedVal = getFixedAt(nr, nc);
+                if (fixedVal !== null) {
+                    if (nextNumber === fixedVal) candidates.push([nr, nc]);
+                } else {
+                    candidates.push([nr, nc]);
+                }
+            }
+            
+            if (candidates.length === 0) {
+                setStatus('Հուշում չկա — փորձիր հետ գալ և այլ ուղի ընտրել։', 'info');
+                return;
+            }
+            
+            candidates.sort(function(a, b) {
+                const ca = Math.abs(a[0] - L.rows / 2) + Math.abs(a[1] - L.cols / 2);
+                const cb = Math.abs(b[0] - L.rows / 2) + Math.abs(b[1] - L.cols / 2);
+                return ca - cb;
+            });
+            
+            const hr = candidates[0][0];
+            const hc = candidates[0][1];
+            const hcell = getCell(hr, hc);
+            hcell.classList.remove('hint-flash');
+            void hcell.offsetWidth;
+            hcell.classList.add('hint-flash');
+            setTimeout(function() { hcell.classList.remove('hint-flash'); }, 1300);
+            
+            hintCount++;
+            setStatus('💡 Փորձիր այս վանդակը (կապույտ փայլ)։ Հուշումներ՝ ' + hintCount, 'info');
+            vibrate(15);
+        }
+        
+        function findNumber() {
+            const raw = findInputEl.value.trim();
+            if (!raw) {
+                setStatus('Գրիր թիվ՝ գտնելու համար', 'info');
+                return;
+            }
+            const val = parseInt(raw, 10);
+            if (isNaN(val) || val < 1) {
+                setStatus('Մուտքագրիր ճիշտ թիվ', 'error');
+                return;
+            }
+            
+            let found = null;
+            document.querySelectorAll('.cell').forEach(function(c) {
+                if (c.dataset.num && parseInt(c.dataset.num, 10) === val) found = c;
+            });
+            
+            if (!found) {
+                setStatus('Թիվը ' + val + ' դեռ դրված չէ ցանցում', 'info');
+                return;
+            }
+            
+            found.classList.remove('hint-flash');
+            void found.offsetWidth;
+            found.classList.add('hint-flash');
+            found.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function() { found.classList.remove('hint-flash'); }, 1300);
+            
+            setStatus('🔍 Գտնված է ' + val + '-ը (կապույտ փայլ)', 'info');
+            vibrate(12);
+        }
+        
+        function updateBestInfo() {
+            const rec = progress.completed[currentLevel];
+            if (rec) {
+                const starStr = '⭐'.repeat(rec.stars || 1);
+                bestInfo.textContent = 'Քո լավագույնը՝ ' + starStr + ' · ' + formatTime(rec.time || 0);
+            } else {
+                bestInfo.textContent = '';
+            }
+        }
+        
+        function initLevel(levelId) {
+            currentLevel = levelId;
+            const L = getLevel(levelId);
+            totalCells = L.rows * L.cols - L.blocked.length;
+            
+            path = [];
+            nextNumber = 1;
+            gameWon = false;
+            gameOver = false;
+            seconds = 0;
+            moves = 0;
+            hintCount = 0;
+            freePlaceMode = false;
+            const fpBtn = document.getElementById('freePlaceBtn');
+            if (fpBtn) fpBtn.classList.remove('mode-active');
+            clearInterval(timerInterval);
+            starsEl.innerHTML = '';
+            
+            nextLevelRow.style.display = 'none';
+            controlsRow.style.display = 'flex';
+            
+            levelDisplay.textContent = levelId;
+            nextNumDisplay.textContent = '1';
+            filledDisplay.textContent = '0 / ' + totalCells;
+            timerDisplay.textContent = '00:00';
+            timerDisplay.classList.remove('warning');
+            movesDisplay.textContent = '0';
+            progressBar.style.width = '0%';
+            
+            for (let i = 0; i < RANGES.length; i++) {
+                if (levelId >= RANGES[i].from && levelId <= RANGES[i].to) {
+                    currentRange = RANGES[i].id;
+                    break;
+                }
+            }
+            renderRangeTabs();
+            renderLevelButtons();
+            updateBestInfo();
+            
+            buildGrid();
+            updatePreview();
+            highlight();
+            startTimer();
+            
+            const levelName = L.name ? (' — ' + L.name) : '';
+            setStatus('Մակարդակ ' + levelId + levelName + '։ Սեղմիր ցանկացած վանդակի վրա՝ 1-ը սկսելու համար։ Պետք է լրացնել բոլոր ' + totalCells + ' վանդակները։', '');
+            
+            progress.lastLevel = levelId;
+            saveProgress(progress);
+        }
+        
+        function renderRangeTabs() {
+            const tabs = document.getElementById('rangeTabs');
+            tabs.innerHTML = '';
+            RANGES.forEach(function(rg) {
+                const btn = document.createElement('button');
+                btn.className = 'range-tab' + (rg.id === currentRange ? ' active' : '');
+                btn.textContent = rg.label;
+                btn.addEventListener('click', function() {
+                    currentRange = rg.id;
+                    renderRangeTabs();
+                    renderLevelButtons();
+                });
+                tabs.appendChild(btn);
+            });
+        }
+        
+        function renderLevelButtons() {
+            const holder = document.getElementById('levelSelect');
+            holder.innerHTML = '';
+            const rg = RANGES.find(function(r) { return r.id === currentRange; }) || RANGES[0];
+            
+            for (let i = rg.from; i <= rg.to; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'level-btn';
+                btn.dataset.level = String(i);
+                if (i === currentLevel) btn.classList.add('active');
+                if (progress.completed[i]) {
+                    btn.classList.add('done');
+                    const mark = document.createElement('span');
+                    mark.className = 'star-mark';
+                    mark.textContent = '⭐'.repeat(Math.min(3, progress.completed[i].stars || 1));
+                    btn.appendChild(mark);
+                }
+                const label = document.createTextNode(String(i));
+                btn.insertBefore(label, btn.firstChild);
+                
+                btn.addEventListener('click', function() {
+                    initLevel(parseInt(btn.dataset.level, 10));
+                });
+                holder.appendChild(btn);
+            }
+            
+            const activeBtn = holder.querySelector('.level-btn.active');
+            if (activeBtn) {
+                setTimeout(function() {
+                    activeBtn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+                }, 50);
+            }
+        }
+        
+        function updateLevelButtons() {
+            renderLevelButtons();
+        }
+        
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            if (path.length > 0 && !gameWon && !gameOver) {
+                if (!confirm('Վերակայե՞լ այս մակարդակը։')) return;
+            }
+            initLevel(currentLevel);
+        });
+        
+        document.getElementById('undoBtn').addEventListener('click', function() {
+            doUndo();
+        });
+        
+        document.getElementById('hintBtn').addEventListener('click', function() {
+            giveHint();
+        });
+        
+        document.getElementById('findBtn').addEventListener('click', function() {
+            findNumber();
+        });
+        
+        document.getElementById('freePlaceBtn').addEventListener('click', function() {
+            if (gameWon || gameOver) return;
+            freePlaceMode = !freePlaceMode;
+            this.classList.toggle('mode-active', freePlaceMode);
+            if (freePlaceMode) {
+                setStatus('🎯 Ազատ տեղադրում միացված է։ Սեղմիր ցանկացած դատարկ վանդակի վրա', 'info');
+            } else {
+                setStatus('Ազատ տեղադրումն անջատված է։ Հիմա միայն հարակից վանդակներ', '');
+            }
+            highlight();
+            vibrate(10);
+        });
+        
+        document.getElementById('nextLevelBtn').addEventListener('click', function() {
+            if (currentLevel < 100) initLevel(currentLevel + 1);
+        });
+        
+        findInputEl.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                findNumber();
+            }
+        });
+        
+        window.addEventListener('resize', function() {
+            drawPathLines();
+        });
+        
+        const startLevel = Math.min(100, Math.max(1, progress.lastLevel || 1));
+        renderRangeTabs();
+        initLevel(startLevel);
+    </script>
+</body>
+</html>

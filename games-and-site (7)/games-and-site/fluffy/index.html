@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluffy Shapes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>☁️ Fluffy Shapes</h1>
+  <div id="info">Տեղադրիր ընթացիկ ֆիգուրը դաշտում · կողքից նախապես տեսնում ես հաջորդը</div>
+  <div id="timer">⏱ 90</div>
+
+  <div class="container">
+    <!-- Դաշտը ձախից -->
+    <div class="board-wrapper">
+      <div id="board"></div>
+    </div>
+
+    <!-- Էտրը (ֆիգուրների պատուհանը) աջից -->
+    <div class="sidebar">
+      <div class="panel">
+        <h3>Ընթացիկ ֆիգուր</h3>
+        <div class="pieces" id="pieces"></div>
+        <p class="status" id="selected-info">Ընտրիր ֆիգուր</p>
+
+        <div class="next-piece-block">
+          <p class="next-label">Հաջորդը 👉</p>
+          <div class="next-piece-wrapper">
+            <div class="piece-grid" id="next-piece"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Կառավարում</h3>
+        <div class="controls">
+          <button class="btn-rotate" onclick="rotatePiece()">↻ Պտտել (R)</button>
+          <button class="btn-undo"   onclick="undo()">↩ Հետ քայլ</button>
+          <button class="btn-hint"   id="hintBtn" onclick="showHint()">💡 Հուշում</button>
+          <button class="btn-solve"  id="solveBtn" onclick="autoSolve()">✨ Ինքնալուծում</button>
+          <button class="btn-shuffle" onclick="shufflePieces()">🔀 Փոխել ֆիգուրները</button>
+          <button class="btn-new"    onclick="newGame()">🔄 Նոր խաղ</button>
+          <button class="btn-clear"  onclick="clearBoard()">Մաքրել դաշտը</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Ինչպես խաղալ</h3>
+        <ul class="instructions">
+          <li>Սեղմիր ֆիգուրի վրա՝ ընտրելու համար</li>
+          <li>Սեղմիր դաշտի վրա՝ տեղադրելու համար</li>
+          <li>Space կամ R ստեղնով պտտիր ֆիգուրը</li>
+          <li>Shift ստեղնով ստացիր հուշում</li>
+          <li>Լրացրու ամբողջ դաշտը → հաղթում ես</li>
+        </ul>
+        <div class="progress">
+          <div class="progress-bar" id="progress"></div>
+        </div>
+        <p class="status" id="fill-info">Լրացված՝ 0%</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="win">
+    🎉 Հաղթեցիր!
+    <button onclick="newGame()">Խաղալ նորից</button>
+  </div>
+  <div id="lose">
+    <div id="lose-reason">😵 Պարտվեցիր</div>
+    <button onclick="newGame()">Փորձել կրկին</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

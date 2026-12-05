@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Diamond Coloring - Sort</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="phone">
+
+    <div class="topbar">
+      <div class="coins">🪙 <span id="coinCount">120</span></div>
+      <div class="level" id="levelLabel">Level 1</div>
+    </div>
+
+    <div class="tip">Tap a wrong diamond: side-by-side same-color diamonds flash. Tap a free spot of that color or the tray to move them — only as many as fit, no more. Twinkling ✦ diamonds can be placed</div>
+
+    <div class="board-frame">
+      <div id="board" class="board"></div>
+    </div>
+
+    <div class="tray-frame">
+      <div id="tray" class="tray"></div>
+    </div>
+
+    <div class="controls">
+      <button id="hintBtn" class="ctrl-btn wand">
+        <span class="icon">🪄</span>
+        <span class="badge" id="hintBadge">1</span>
+      </button>
+      <button id="lock7Btn" class="ctrl-btn locked">
+        <span class="icon">🔒</span>
+        <span class="lvl-label">Lv.7</span>
+      </button>
+      <button id="lock11Btn" class="ctrl-btn locked">
+        <span class="icon">🔒</span>
+        <span class="lvl-label">Lv.11</span>
+      </button>
+      <button id="restartBtn" class="ctrl-btn gear">
+        <span class="icon">⚙️</span>
+      </button>
+    </div>
+
+    <!-- Congrats / win overlay -->
+    <div id="winOverlay" class="win-overlay hidden">
+      <div class="win-card">
+        <div class="banner">Congrats!</div>
+        <div class="win-thumb" id="winThumb"></div>
+        <div class="rewards-label">Rewards:</div>
+        <div class="reward-row">
+          <span class="reward-coin">🪙</span>
+          <span id="rewardAmount">x10</span>
+        </div>
+        <button id="moreCoinsBtn" class="more-coins-btn">▶️ More Coins <span class="plus-coin">+120 🪙</span></button>
+        <button id="nextBtn" class="next-btn">Next</button>
+      </div>
+    </div>
+
+    <!-- Out of moves / jammed overlay -->
+    <div id="loseOverlay" class="win-overlay hidden">
+      <div class="win-card">
+        <div class="banner lose" id="loseBanner">Out of moves!</div>
+        <div class="rewards-label" id="loseMsg"></div>
+        <button id="retryBtn" class="next-btn">Try again</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

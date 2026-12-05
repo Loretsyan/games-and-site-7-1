@@ -1,0 +1,455 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+}
+body {
+  background: linear-gradient(160deg, #f0e6d8 0%, #e8d9c4 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  color: #333;
+}
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 4px;
+  background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+#info {
+  font-size: 1.2rem;
+  color: #6b5344;
+  margin-bottom: 6px;
+  text-align: center;
+}
+#timer {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #5a4030;
+  background: rgba(255,255,255,0.6);
+  padding: 8px 26px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.6);
+}
+#timer.warn {
+  color: #b3391c;
+  background: rgba(255,120,90,0.35);
+}
+
+/* Գլխավոր դասավորություն՝ դաշտը ձախ, էտրը աջ */
+.container {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 1500px;
+  width: 100%;
+}
+
+.board-wrapper {
+  background: #e8d9c5;
+  padding: 18px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  flex-shrink: 0;
+}
+:root {
+  /* Վանդակի չափը հաշվարկվում է դինամիկ, որ դաշտը լինի հնարավորինս մեծ,
+     բայց 12×12-ը ամբողջությամբ տեղավորվի էկրանին՝ առանց scroll-ի */
+  --cell: clamp(30px, min(6.2vh, (100vw - 480px) / 12.6), 76px);
+}
+@media (max-width: 780px) {
+  :root {
+    --cell: clamp(20px, min(6.5vh, 8vw), 46px);
+  }
+}
+#board {
+  display: grid;
+  grid-template-columns: repeat(12, var(--cell));
+  grid-template-rows: repeat(12, var(--cell));
+  gap: 8px;
+  background: #d4c4b0;
+  padding: 8px;
+  border-radius: 18px;
+  cursor: none;
+}
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  background: #f5f0e8;
+  border-radius: 12px;
+  cursor: none;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.cell:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 0 2px #888;
+}
+.cell.filled {
+  cursor: default;
+}
+
+/* «Ֆոֆֆի» փայլուն, ուռուցիկ տեսք՝ ընդհանուր դաշտի լցված վանդակների
+   և ընթացիկ ֆիգուրի պատուհանի քառակուսիների համար */
+.cell.filled,
+.cell.preview,
+.piece-cell.filled {
+  border-radius: 22%;
+  background-image:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.75), rgba(255,255,255,0) 55%),
+    radial-gradient(circle at 75% 85%, rgba(0,0,0,0.18), rgba(0,0,0,0) 60%);
+  background-blend-mode: overlay, multiply;
+  box-shadow:
+    0 0 0 3px #e8d9c5,
+    0 0 0 4px rgba(0,0,0,0.12),
+    inset 0 2px 3px rgba(255,255,255,0.55),
+    inset 0 -3px 5px rgba(0,0,0,0.22),
+    0 3px 6px rgba(0,0,0,0.18);
+}
+.piece-cell.filled {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 4px rgba(0,0,0,0.12),
+    inset 0 2px 3px rgba(255,255,255,0.55),
+    inset 0 -3px 5px rgba(0,0,0,0.22),
+    0 3px 6px rgba(0,0,0,0.18);
+}
+.cell.preview {
+  opacity: 0.85;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.55),
+    inset 0 -3px 5px rgba(0,0,0,0.22),
+    0 0 0 2px #333,
+    0 3px 6px rgba(0,0,0,0.18);
+}
+.cell.invalid {
+  background: #ff6b6b !important;
+  background-image: none !important;
+  opacity: 0.85;
+}
+.cell.hint {
+  background: rgba(255, 221, 51, 0.75) !important;
+  box-shadow: 0 0 12px 4px rgba(255, 221, 51, 0.85);
+  animation: hintBlink 0.5s ease-in-out infinite alternate;
+}
+@keyframes hintBlink {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+/* Ֆիգուրի տեղադրման անիմացիա՝ դաշտում երևում է շարժման + շրջվելու պրոցեսը */
+.cell.placing {
+  animation: placePop 0.55s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+  z-index: 5;
+}
+@keyframes placePop {
+  0% {
+    transform: scale(0.12) translateY(-22px) rotate(-90deg);
+    opacity: 0;
+    filter: brightness(1.4);
+  }
+  40% {
+    transform: scale(1.15) translateY(0) rotate(15deg);
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+  70% {
+    transform: scale(0.95) rotate(-8deg);
+    filter: brightness(1.05);
+  }
+  100% {
+    transform: scale(1) translateY(0) rotate(0deg);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+/* Կողքի էտր (ֆիգուրների պատուհան) */
+.sidebar {
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex-shrink: 0;
+}
+.panel {
+  background: rgba(255,255,255,0.78);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+.panel h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: #444;
+}
+.pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.piece {
+  cursor: pointer;
+  padding: 14px;
+  border-radius: 20px;
+  border: 3px solid transparent;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.25s, transform 0.25s;
+  background: linear-gradient(145deg, #ffffff, #f0f4f8);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  position: relative;
+}
+.piece:hover {
+  background: linear-gradient(145deg, #f8fbff, #e8eef5);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+.piece.selected {
+  border-color: #4a90e2;
+  background: linear-gradient(145deg, #e8f4ff, #d6e9ff);
+  transform: scale(1.05);
+  box-shadow:
+    0 0 0 4px rgba(74, 144, 226, 0.25),
+    0 8px 20px rgba(74, 144, 226, 0.2);
+}
+/* Պտտման անիմացիա՝ տեսանելի 90° շրջում */
+.piece.rotating {
+  pointer-events: none;
+}
+.piece.rotating .piece-grid {
+  animation: pieceRotate 0.38s cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+}
+@keyframes pieceRotate {
+  0%   { transform: rotate(0deg) scale(1); }
+  60%  { transform: rotate(78deg) scale(1.12); filter: brightness(1.12); }
+  100% { transform: rotate(90deg) scale(1); filter: brightness(1); }
+}
+.piece.just-rotated {
+  animation: piecePulse 0.4s ease;
+}
+@keyframes piecePulse {
+  0%   { transform: scale(1.05); }
+  35%  { transform: scale(1.14); filter: brightness(1.1); }
+  100% { transform: scale(1.05); }
+}
+.piece-grid {
+  display: grid;
+  gap: 3px;
+  transform-origin: center center;
+  transition: none;
+}
+.piece-cell {
+  width: 16px;
+  height: 16px;
+  border-radius: 32%;
+  background: rgba(0,0,0,0.04);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.piece-cell.filled {
+  transform: scale(1.04);
+}
+.next-piece-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+#next-piece.piece-grid {
+  display: grid;
+  gap: 2px;
+}
+#next-piece .piece-cell {
+  width: 20px;
+  height: 20px;
+  border-radius: 30%;
+  background: transparent;
+  box-sizing: border-box;
+  opacity: 0.8;
+}
+#next-piece .piece-cell.filled {
+  background-image:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.7), rgba(255,255,255,0) 55%),
+    radial-gradient(circle at 75% 85%, rgba(0,0,0,0.16), rgba(0,0,0,0) 60%);
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,0.85),
+    0 0 0 3px rgba(0,0,0,0.08),
+    inset 0 1px 2px rgba(255,255,255,0.5),
+    inset 0 -2px 3px rgba(0,0,0,0.18);
+}
+.next-piece-block {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(0,0,0,0.12);
+  text-align: center;
+}
+.next-label {
+  font-size: 0.85rem;
+  color: #8a7a68;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+button {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 11px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn-rotate  { background: #f5a623; }
+.btn-undo    { background: #9b59b6; }
+.btn-new     { background: #4a90e2; }
+.btn-hint    { background: #f1c40f; color: #333; }
+.btn-solve   { background: #1abc9c; }
+.btn-clear   { background: #e74c3c; }
+.btn-shuffle { background: #ff6b9d; }
+
+.status {
+  text-align: center;
+  font-size: 1rem;
+  color: #666;
+  margin-top: 5px;
+}
+.progress {
+  height: 10px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 7px;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4ecdc4, #45b7d1);
+  width: 0%;
+  transition: width 0.3s;
+}
+.instructions {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.4;
+  padding-left: 20px;
+}
+.instructions li { margin-bottom: 5px; }
+
+/* Մոբայլում դառնում է սյուն */
+@media (max-width: 780px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .sidebar {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+#win, #lose {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  font-size: 2.4rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 20px;
+}
+#win button, #lose button {
+  margin-top: 18px;
+  padding: 12px 28px;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 30px;
+  background: #ff9ec0;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Մեկ ֆիգուրի պատուհան — ավելի սիրուն, ճշգրիտ և իրար մեջ չմտնող */
+#pieces {
+  --piece-cell: 36px;
+  min-height: 180px;
+  align-items: center;
+  justify-content: center;
+}
+#pieces .piece {
+  padding: 20px 24px;
+  border-radius: 22px;
+}
+#pieces .piece-grid {
+  gap: 8px;                 /* բավարար տարածք, որ ստվերները չխառնվեն */
+  justify-content: center;
+  align-content: center;
+}
+#pieces .piece-cell {
+  width: var(--piece-cell);
+  height: var(--piece-cell);
+  border-radius: 30%;
+  background: transparent;  /* դատարկ բջիջները անտեսանելի */
+  box-sizing: border-box;
+  transform: none;          /* ոչ մի scale, որ չկպչեն */
+}
+#pieces .piece-cell.filled {
+  /* Ճշգրիտ «ֆոֆֆի» տեսք՝ առանց իրար վրա մտնելու */
+  background-image:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8), rgba(255,255,255,0) 52%),
+    radial-gradient(circle at 75% 80%, rgba(0,0,0,0.18), rgba(0,0,0,0) 55%);
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,0.9),
+    0 0 0 3px rgba(0,0,0,0.1),
+    inset 0 2px 4px rgba(255,255,255,0.6),
+    inset 0 -3px 5px rgba(0,0,0,0.18),
+    0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* Մեծացված տարբերակ */
+@media (min-width: 1200px) {
+  body { padding: 30px; }
+  .container { gap: 40px; }
+  .sidebar { width: 400px; }
+  .panel { padding: 24px; }
+  button { min-height: 58px; font-size: 1.2rem; }
+  .piece-cell { width: 38px; height: 38px; }
+  #pieces {
+    --piece-cell: 40px;
+  }
+  #pieces .piece { padding: 24px 28px; }
+  #pieces .piece-grid { gap: 10px; }
+}
+
+@media (max-width: 780px) {
+  body { padding: 12px; }
+  h1 { font-size: 1.8rem; }
+  .sidebar { width: 100%; max-width: 520px; }
+  button { font-size: 1rem; padding: 12px 16px; }
+}

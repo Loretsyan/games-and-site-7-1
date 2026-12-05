@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Fighter - 1000 Levels</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game">
+
+    <!-- Distant planets for atmosphere -->
+    <div class="planet big" id="planetBig"></div>
+    <div class="planet medium" id="planetMedium"></div>
+    <div class="planet small" id="planetSmall"></div>
+    <div class="planet ring" id="planetRing"></div>
+
+    <a href="../../index.html" id="backToHub" style="position:fixed;top:8px;left:8px;z-index:9999;padding:6px 12px;background:rgba(0,0,0,0.55);color:#fff;border-radius:8px;text-decoration:none;font-size:14px;font-family:sans-serif;">← Մենյու</a>
+
+    <div id="topBar">
+        <div>💖 Կյանք: <span id="lives">3</span></div>
+        <div>🛡️ Shield: <span id="shield">0</span></div>
+        <div>⭐ Score: <span id="score">0</span></div>
+        <div>🌍 Level: <span id="level">1</span>/1000</div>
+    </div>
+
+    <div id="planetName">Planet: Terra Nova</div>
+
+    <div id="warpHint">
+        ⚔️ Սպանիր բոլոր թշնամիներին՝ հաջորդ աշխարհ գնալու համար
+    </div>
+
+    <div id="warpBarContainer">
+        <div id="warpBarLabel">WARP</div>
+        <div id="warpBarOuter">
+            <div id="warpBar"></div>
+        </div>
+    </div>
+
+    <div id="levelMessage">
+        LEVEL 1
+    </div>
+
+    <div id="warpOverlay">
+        <div id="warpText">ՃԱՆԱՊԱՐՀՈՐԴՈՒՄ...</div>
+        <div id="warpPlanetName"></div>
+    </div>
+
+    <div id="player">
+        <div class="shieldRing" id="shieldRing"></div>
+        <div class="ship">
+            <div class="cockpit"></div>
+            <div class="thruster-left"></div>
+            <div class="thruster-right"></div>
+            <div class="engine"></div>
+        </div>
+    </div>
+
+    <div id="gameOver">
+        <h1>GAME OVER</h1>
+        <p>Դու ոչնչացվեցիր 😢</p>
+        <p>Score: <span id="finalScore">0</span></p>
+        <button onclick="restartGame()">Նորից խաղալ</button>
+    </div>
+
+    <div id="levelComplete">
+        <h1>LEVEL COMPLETE! 🎉</h1>
+        <p>Հաջորդ լևելը ավելի բարդ է։</p>
+        <button onclick="nextLevel()">Հաջորդ Level ➜</button>
+    </div>
+
+    <div id="controls">
+        <div class="controlRow">
+            <button data-key="ArrowUp">▲</button>
+        </div>
+
+        <div class="controlRow">
+            <button data-key="ArrowLeft">◀</button>
+            <button data-key="ArrowDown">▼</button>
+            <button data-key="ArrowRight">▶</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

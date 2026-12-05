@@ -1,0 +1,526 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02030a;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #fff;
+  touch-action: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 50%, #0a0f2e 0%, #02030a 70%);
+  transition: filter 0.4s;
+}
+
+#game.warping {
+  animation: warpShake 0.15s linear infinite;
+  filter: brightness(1.4) saturate(1.4);
+}
+
+@keyframes warpShake {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(2px, -2px); }
+  50%  { transform: translate(-2px, 2px); }
+  75%  { transform: translate(2px, 2px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- planets (decor) ---------- */
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.55;
+  z-index: 0;
+}
+.planet.big {
+  width: 260px;
+  height: 260px;
+  top: 12%;
+  left: -300px;
+  background: radial-gradient(circle at 30% 30%, #ffb27a, #c2512d 55%, #521a10 100%);
+  box-shadow: inset -30px -20px 60px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 120, 60, 0.25);
+  animation: planetDriftRight 90s linear infinite;
+}
+.planet.medium {
+  width: 150px;
+  height: 150px;
+  top: 55%;
+  right: -200px;
+  background: radial-gradient(circle at 30% 30%, #9be7ff, #2a77c9 55%, #0b2a55 100%);
+  box-shadow: inset -20px -14px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(80, 160, 255, 0.25);
+  animation: planetDriftLeft 70s linear infinite;
+}
+.planet.small {
+  width: 70px;
+  height: 70px;
+  top: 30%;
+  right: -100px;
+  background: radial-gradient(circle at 30% 30%, #d9ffb5, #4ca34a 55%, #164016 100%);
+  box-shadow: inset -10px -8px 20px rgba(0, 0, 0, 0.6);
+  animation: planetDriftLeft 55s linear infinite;
+}
+.planet.ring {
+  width: 120px;
+  height: 120px;
+  top: 75%;
+  left: -200px;
+  background: radial-gradient(circle at 30% 30%, #f7e3ff, #a05cc4 55%, #3a1555 100%);
+  box-shadow: inset -14px -10px 30px rgba(0, 0, 0, 0.6);
+  animation: planetDriftRight 80s linear infinite;
+}
+.planet.ring::after {
+  content: '';
+  position: absolute;
+  left: -40%;
+  top: 38%;
+  width: 180%;
+  height: 24%;
+  border: 3px solid rgba(255, 230, 255, 0.5);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+
+@keyframes planetDriftRight {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 600px)); }
+}
+@keyframes planetDriftLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100vw - 500px)); }
+}
+
+/* ---------- HUD ---------- */
+#topBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent);
+  text-shadow: 0 0 8px rgba(0, 200, 255, 0.6);
+}
+
+#planetName {
+  position: absolute;
+  top: 46px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 40;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #9fd8ff;
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 1s;
+}
+
+#warpHint {
+  position: absolute;
+  top: 74px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 40;
+  font-size: 13px;
+  color: #ffd98a;
+  opacity: 0.8;
+  pointer-events: none;
+  transition: opacity 0.5s;
+  padding: 0 10px;
+}
+
+#warpBarContainer {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 80vw);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+#warpBarContainer.visible {
+  opacity: 1;
+}
+#warpBarLabel {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #7df;
+}
+#warpBarOuter {
+  flex: 1;
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(120, 220, 255, 0.5);
+  overflow: hidden;
+}
+#warpBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00cfff, #7dffb0);
+  box-shadow: 0 0 10px #00cfff;
+  transition: width 0.25s;
+}
+
+#levelMessage {
+  position: absolute;
+  top: 38%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 45;
+  font-size: clamp(22px, 6vw, 40px);
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 20px #00cfff, 0 0 40px #0077ff;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+/* ---------- warp overlay ---------- */
+#warpOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: radial-gradient(circle, rgba(120, 200, 255, 0.35), rgba(0, 0, 20, 0.92));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+#warpOverlay.active {
+  opacity: 1;
+}
+#warpText {
+  font-size: clamp(20px, 5vw, 34px);
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px #7df;
+  animation: warpPulse 0.6s ease-in-out infinite alternate;
+}
+#warpPlanetName {
+  font-size: clamp(16px, 4vw, 26px);
+  color: #ffd98a;
+  text-shadow: 0 0 14px rgba(255, 200, 100, 0.6);
+}
+@keyframes warpPulse {
+  from { opacity: 0.55; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1.04); }
+}
+
+/* ---------- player ---------- */
+#player {
+  position: absolute;
+  width: 64px;
+  height: 70px;
+  z-index: 20;
+  transition: opacity 0.15s;
+}
+
+.shieldRing {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  border: 3px solid rgba(80, 180, 255, 0.9);
+  background: radial-gradient(circle, rgba(80, 180, 255, 0.08) 55%, rgba(80, 180, 255, 0.35) 100%);
+  box-shadow: 0 0 18px rgba(80, 180, 255, 0.8), inset 0 0 14px rgba(80, 180, 255, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.shieldRing.active {
+  opacity: 1;
+  animation: shieldPulse 1.4s ease-in-out infinite;
+}
+.shieldRing.low {
+  border-color: rgba(255, 120, 60, 0.95);
+  box-shadow: 0 0 18px rgba(255, 120, 60, 0.8), inset 0 0 14px rgba(255, 120, 60, 0.5);
+  animation: shieldPulse 0.5s ease-in-out infinite;
+}
+.shieldRing.hit {
+  border-color: #fff;
+  box-shadow: 0 0 30px #fff, inset 0 0 20px #fff;
+}
+@keyframes shieldPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+.ship {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0%, 62% 30%, 100% 78%, 82% 86%, 66% 76%, 58% 100%, 42% 100%, 34% 76%, 18% 86%, 0% 78%, 38% 30%);
+  background: linear-gradient(180deg, #e8f4ff 0%, #8fb8e8 45%, #3d5f96 100%);
+  filter: drop-shadow(0 0 8px rgba(120, 200, 255, 0.7));
+}
+.cockpit {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 14px;
+  height: 22px;
+  margin-left: -7px;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 40% 30%, #bff3ff, #1b86d6 70%);
+  box-shadow: 0 0 6px #7df;
+}
+.thruster-left,
+.thruster-right {
+  position: absolute;
+  bottom: -2px;
+  width: 8px;
+  height: 18px;
+  border-radius: 50% 50% 60% 60%;
+  background: linear-gradient(180deg, #fff, #ffcf4d 40%, #ff5a1f 80%, transparent);
+  animation: thrust 0.12s ease-in-out infinite alternate;
+}
+.thruster-left  { left: 18px; }
+.thruster-right { right: 18px; }
+.engine {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 22px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #7df 45%, transparent);
+  animation: thrust 0.1s ease-in-out infinite alternate;
+}
+@keyframes thrust {
+  from { transform: scaleY(0.75); opacity: 0.8; }
+  to   { transform: scaleY(1.2);  opacity: 1; }
+}
+
+/* ---------- enemies ---------- */
+.enemy {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  font-size: 40px;
+  line-height: 50px;
+  text-align: center;
+  z-index: 15;
+  filter: drop-shadow(0 0 8px rgba(255, 60, 60, 0.6));
+  transition: filter 0.1s;
+}
+.enemy.boss {
+  line-height: 120px;
+  filter: drop-shadow(0 0 18px rgba(255, 40, 40, 0.9));
+  animation: bossPulse 1s ease-in-out infinite alternate;
+}
+@keyframes bossPulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+/* ---------- bullets ---------- */
+.playerBullet {
+  position: absolute;
+  width: 6px;
+  height: 20px;
+  border-radius: 4px;
+  z-index: 12;
+  background: linear-gradient(180deg, #fff, #4df 60%, #08f);
+  box-shadow: 0 0 10px #4df, 0 0 20px rgba(0, 150, 255, 0.6);
+}
+.playerBullet.powered {
+  width: 9px;
+  height: 26px;
+  background: linear-gradient(180deg, #fff, #ffd24d 55%, #ff6a00);
+  box-shadow: 0 0 12px #ffb300, 0 0 24px rgba(255, 120, 0, 0.7);
+}
+.enemyBullet {
+  position: absolute;
+  width: 7px;
+  height: 18px;
+  border-radius: 4px;
+  z-index: 12;
+  background: linear-gradient(180deg, #fff, #ff6b6b 55%, #c40000);
+  box-shadow: 0 0 10px #f33, 0 0 18px rgba(255, 0, 0, 0.6);
+}
+
+/* ---------- powerups ---------- */
+.powerup {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  font-size: 28px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 50%;
+  z-index: 14;
+  transition: transform 0.25s, opacity 0.25s;
+  animation: powerFloat 0.9s ease-in-out infinite alternate;
+}
+.powerup.shieldUp {
+  background: radial-gradient(circle, rgba(80, 180, 255, 0.5), rgba(80, 180, 255, 0.1));
+  box-shadow: 0 0 16px rgba(80, 180, 255, 0.9);
+}
+.powerup.weaponUp {
+  background: radial-gradient(circle, rgba(255, 190, 60, 0.5), rgba(255, 190, 60, 0.1));
+  box-shadow: 0 0 16px rgba(255, 170, 40, 0.9);
+}
+@keyframes powerFloat {
+  from { margin-top: -3px; }
+  to   { margin-top: 3px; }
+}
+
+/* ---------- explosion & messages ---------- */
+.explosion {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  z-index: 25;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff 0%, #ffd24d 30%, #ff5a1f 60%, transparent 75%);
+  animation: boom 0.4s ease-out forwards;
+}
+.explosion.playerBoom {
+  width: 120px;
+  height: 120px;
+  animation: boomBig 0.7s ease-out forwards;
+}
+@keyframes boom {
+  from { transform: scale(0.3); opacity: 1; }
+  to   { transform: scale(1.6); opacity: 0; }
+}
+@keyframes boomBig {
+  from { transform: scale(0.3); opacity: 1; }
+  to   { transform: scale(2.2); opacity: 0; }
+}
+
+.bonusMsg {
+  position: absolute;
+  z-index: 60;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffe36b;
+  text-shadow: 0 0 10px #ff9d00;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+/* ---------- game over / level complete ---------- */
+#gameOver,
+#levelComplete {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  width: min(360px, 88vw);
+  padding: 28px 22px;
+  text-align: center;
+  border-radius: 20px;
+  background: rgba(8, 12, 30, 0.92);
+  border: 2px solid rgba(120, 200, 255, 0.6);
+  box-shadow: 0 0 40px rgba(0, 150, 255, 0.45);
+}
+#gameOver h1,
+#levelComplete h1 {
+  font-size: clamp(24px, 7vw, 34px);
+  margin-bottom: 10px;
+  text-shadow: 0 0 14px rgba(255, 120, 120, 0.7);
+}
+#levelComplete h1 {
+  text-shadow: 0 0 14px rgba(120, 255, 180, 0.7);
+}
+#gameOver p,
+#levelComplete p {
+  margin-bottom: 8px;
+  color: #cfe8ff;
+}
+#gameOver button,
+#levelComplete button {
+  margin-top: 12px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #021018;
+  cursor: pointer;
+  background: linear-gradient(135deg, #00e5ff, #7dffb0);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.55);
+}
+#gameOver button:active,
+#levelComplete button:active {
+  transform: scale(0.95);
+}
+
+/* ---------- touch controls ---------- */
+#controls {
+  position: absolute;
+  left: 12px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.controlRow {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+#controls button {
+  width: 54px;
+  height: 54px;
+  border: 2px solid rgba(120, 200, 255, 0.55);
+  border-radius: 14px;
+  font-size: 22px;
+  color: #cfeaff;
+  background: rgba(10, 20, 50, 0.55);
+  backdrop-filter: blur(4px);
+  touch-action: none;
+}
+#controls button:active {
+  background: rgba(60, 140, 255, 0.55);
+}
+
+@media (min-width: 900px) and (pointer: fine) {
+  #controls { display: none; }
+}
