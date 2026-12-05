@@ -1,3 +1,3 @@
-[games-and-site (7).zip](https://github.com/user-attachments/files/35917054/games-and-site.7.zip)
+
 # games-and-site-7-1
-the backend programming language
+You have used HTML, CSS, and JavaScript—13 HTML, 9 JS, and 8 CSS files (a website and games). There are also several auxiliary files: JSON, BAT, SVG, and JPG.the backend programming language
